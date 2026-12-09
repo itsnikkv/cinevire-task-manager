@@ -1,0 +1,19 @@
+CineVire V5.6.3 — cumulative single-editor review-thread fix
+
+1. Stop the running bot (Ctrl+C). Back up the entire existing bot folder, including data.
+2. Extract this ZIP and copy files into the existing bot folder, replacing matching files.
+3. Preserve your .env, data directory and .venv. None are included in this ZIP.
+4. Run start-windows.bat. The single-review-thread table migrates automatically and keeps existing mappings.
+
+A single-editor task may now accept a new review thread if the production code or normalized title
+matches exactly one active task for the submitting editor. Original thread mappings remain valid.
+Threads linked to different tasks are not transferred. Duplicate URLs and older review events are ignored.
+Shared videos retain their existing one-thread restriction and designated-submitter safeguards.
+
+Previously rejected events are not replayed. Open the actual video task in Home and select Submit render
+with the missed Frame.io URL, if it has not already been registered. Alternatively the assigned editor can
+post the unregistered link again in a matching review thread after installation. Do not create duplicate tasks.
+If the thread is bound to a different task, submit manually and use a new correctly titled thread for future links.
+
+Tested: 211 local unit tests, including seven new regression/migration tests, plus Python compilation.
+Live Slack delivery and the user's actual database were not available for verification.

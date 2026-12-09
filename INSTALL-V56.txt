@@ -1,0 +1,50 @@
+CineVire V5.6 — Shared video assignments (requires V5.5)
+
+INSTALL
+1. Stop the bot (Ctrl+C). Back up the whole bot folder, especially .env and data/.
+2. Extract this patch into that same folder, replacing matching Python files.
+3. Restart start-windows.bat. The existing SQLite database migrates automatically.
+4. The bot is already in #review_links (C0BC312T3RD) as verified in the workspace.
+   Keep message.channels and channels:history enabled, plus the existing app Home settings.
+   REVIEW_CHANNEL_ID can override the default in .env if needed.
+   Both editors must already have an authorized synced work-channel route.
+
+USE
+Open CineVire Task Manager > Home > Shared video (or /cv-task shared).
+Enter the video title once, two different editors, their timeline ranges/parts,
+project, priority, deadline and combined submitter (either, first or second).
+Both receive separate CV task IDs under one SV group ID. Existing ordinary
+assignments are not automatically merged. Resolve matching open tasks first.
+
+Status updates: use the existing Entering/Exiting messages with the same video
+code/title. Work sessions are matched by Slack user ID + production code/title.
+Progress, timing, priority and follow-ups remain individual.
+
+Review: create a thread in #review_links with the matching video code/title,
+for example TBL0099 - Long Video - Thread. An assigned/authorized submitter
+posts the actual COMBINED Frame.io link as a reply in that thread, as usual.
+One valid https://f.io/... or https://...frame.io/... link registers the
+combined submission against both tasks and stops their work follow-ups.
+The first successful submission binds the shared video to that thread.
+Later distinct links in the same thread update both versions. Repeated links
+while already in review do not increment versions. If revisions have been
+requested, reposting the same link can register a new submission.
+The bot cannot inspect the render to prove it is the combined video, so only
+post combined renders in that thread. Other review-link types, ambiguous
+threads, missed live replies and lookup failures require manual Submit combined
+from App Home (with a valid URL). No historical review thread reply backfill.
+Managers can Approve both or Revise both from either part's card. Cancellation
+and reopening also apply to both parts. One-part reassignment is disabled.
+Manager dashboard counts task parts, not unique videos. Review alerts are sent
+only to the private management channel; normal editor reminder allowlist is
+unchanged. Single-editor assignments continue to behave as before.
+
+TEST
+Create a real shared task using the Home form. Verify both editor channels,
+post genuine status updates, then have the designated editor post the combined
+Frame.io link in the review thread. Refresh Home; both parts should show
+Ready for Review with the same render. Approve only when genuinely approved.
+
+LOCAL VALIDATION
+189 unit tests passed; old task and allowlist migration checked with a V5.5 DB.
+Live Slack events and UI are not tested; bot must continue running.
